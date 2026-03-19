@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>跨语言依赖与漏洞传播分析工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Graduation Thesis System</p>
+          <h1>跨语言依赖与漏洞传播分析工具</h1>
+          <p class="subtitle">
+            面向 Java、JavaScript、Python 项目，完成依赖图构建、漏洞匹配、传播路径分析与可视化展示。
+          </p>
+        </div>
+      </header>
+
+      <section class="panel controls">
+        <label>
+          项目路径
+          <input id="projectPath" value="{{ default_path }}" />
+        </label>
+        <label>
+          遍历算法
+          <select id="method">
+            <option value="bfs">BFS</option>
+            <option value="dfs">DFS</option>
+          </select>
+        </label>
+        <button id="analyzeBtn">开始分析</button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="panel stat-card">
+          <span>服务节点</span>
+          <strong id="serviceCount">0</strong>
+        </article>
+        <article class="panel stat-card">
+          <span>依赖节点</span>
+          <strong id="dependencyCount">0</strong>
+        </article>
+        <article class="panel stat-card danger">
+          <span>漏洞数量</span>
+          <strong id="vulnerabilityCount">0</strong>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>漏洞组件</h2>
+            <span id="scanId"></span>
+          </div>
+          <div id="vulnerabilityList" class="list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>影响分析报告</h2>
+          </div>
+          <div id="reportBox" class="report-box">选择一个漏洞组件后查看传播路径。</div>
+        </article>
+      </section>
+
+      <section class="panel graph-panel">
+        <div class="panel-head">
+          <h2>依赖与传播图</h2>
+        </div>
+        <svg id="graphCanvas"></svg>
+      </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+  </html>

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.vs/
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+instance/
+analysis.db
+scan_results/
